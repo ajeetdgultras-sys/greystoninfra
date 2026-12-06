@@ -2,6 +2,7 @@
   const form = document.querySelector('#quote form');
   const quoteDialog = document.querySelector('#quote-dialog');
   const projectDialog = document.querySelector('#project-dialog');
+  const exitDialog = document.querySelector('#exit-dialog');
   const originalFormParent = form?.parentElement;
   const descriptions = {
     magicbricks: 'A contemporary workplace with space for focused work, meetings and collaboration.',
@@ -11,7 +12,7 @@
     ais: 'A Noida office fit-out with a branded reception.',
     'kailash-hospital': 'Healthcare interiors delivered through Greystone’s design-and-build service.'
   };
-  for (const dialog of [quoteDialog, projectDialog].filter(Boolean)) {
+  for (const dialog of [quoteDialog, projectDialog, exitDialog].filter(Boolean)) {
     dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (event) => {
       if (event.target !== dialog) return;
@@ -30,6 +31,7 @@
     if (link.getAttribute('href') === '#quote' && form && quoteDialog?.showModal) {
       event.preventDefault();
       if (projectDialog?.open) projectDialog.close();
+      if (exitDialog?.open) exitDialog.close();
       if (!quoteDialog.open) {
         quoteDialog.querySelector('.dialog-form').append(form);
         quoteDialog.showModal();
@@ -51,6 +53,25 @@
     projectDialog.querySelector('.dialog-project-description').textContent = descriptions[slug] || '';
     projectDialog.querySelector('.project-external').href = link.href;
     projectDialog.showModal();
+  });
+  const exitKey = 'greystone_noida_exit_seen';
+  let exitSeen = false;
+  let submitted = false;
+  try { exitSeen = sessionStorage.getItem(exitKey) === '1'; } catch {}
+  function rememberExit() {
+    exitSeen = true;
+    try { sessionStorage.setItem(exitKey, '1'); } catch {}
+  }
+  exitDialog?.querySelector('[data-dismiss-exit]').addEventListener('click', () => exitDialog.close());
+  document.documentElement.addEventListener('pointerleave', (event) => {
+    if (!exitDialog?.showModal || exitSeen || submitted || event.pointerType !== 'mouse' ||
+        event.clientY > 8 || event.relatedTarget || window.scrollY < 160 ||
+        document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) return;
+    const formHasDraft = ['name', 'email', 'phone', 'company'].some(name =>
+      Boolean(form?.elements.namedItem(name)?.value.trim()));
+    if (formHasDraft) return;
+    rememberExit();
+    exitDialog.showModal();
   });
   const logoButton = document.querySelector('.logo-motion');
   if (logoButton) {
@@ -86,6 +107,8 @@
       try {
         if (form.hasAttribute('data-preview')) {
           await new Promise(resolve => setTimeout(resolve, 250));
+          submitted = true;
+          rememberExit();
           location.assign('./thank-you/');
           return;
         }
@@ -97,6 +120,8 @@
         });
         const data = await result.json();
         if (!result.ok || data.ok !== true) throw new Error(data.message || 'Please try again.');
+        submitted = true;
+        rememberExit();
         location.assign('../thank-you/');
       } catch {
         status.textContent = 'We couldn’t confirm your enquiry. Please try again or call +91 97177 10338.';
