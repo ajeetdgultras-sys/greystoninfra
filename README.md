@@ -1,6 +1,6 @@
-# Greystone Infra | Noida landing page
+# Greystone Infra | Campaign landing pages
 
-The package contains a responsive Noida campaign page at `/lp/commercial-interiors-noida/`, a shared-style thank-you route at `/lp/thank-you/`, and a PHP enquiry handler. The page is pre-rendered HTML with scoped files inside `lp/`. The current Astro project can serve the folder as static output, or its developer can move the page into a native Astro route with the same URL.
+The package contains responsive campaign pages at `/lp/commercial-interiors-noida/` and `/lp/commercial-interiors-delhi/`, a shared-style thank-you route at `/lp/thank-you/`, and a PHP enquiry handler. The page is pre-rendered HTML with scoped files inside `lp/`. The current Astro project can serve the folder as static output, or its developer can move the page into a native Astro route with the same URL.
 
 ## Stage and deploy
 
@@ -10,4 +10,4 @@ The package contains a responsive Noida campaign page at `/lp/commercial-interio
 4. Integrate the existing GTM container and consent setup on both landing and thank-you routes. The thank-you page pushes `lp_lead_success` with `lead_id` and `landing_city` once per confirmed submission. Configure the Ads conversion to use that custom event and its lead ID as the transaction ID. The landing page also pushes `lp_contact_click` with `contact_method` for call and WhatsApp links. Keep those events separate from confirmed form leads.
 5. Verify a test enquiry reaches the approved destination, the success page loads, GTM records one lead, reloading the confirmation does not emit another event, and existing production pages still resolve. Test direct thank-you visits and failures too. Clear test data before launch.
 
-The form keeps city and allowed attribution fields with the saved lead. It validates input on the server and only redirects after a successful save. A same-session retry using the same browser submission ID does not create a second record. The PDFs are separate design references and are not required for deployment.
+The shared form keeps city and allowed attribution fields with the saved lead. It validates input on the server and only redirects after a successful save. A same-session retry using the same browser submission ID does not create a second record. The PDFs are separate design references and are not required for deployment.

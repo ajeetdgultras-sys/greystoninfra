@@ -1,10 +1,16 @@
 (() => {
+  const city = document.body.dataset.city === 'delhi' ? 'delhi' : 'noida';
   const form = document.querySelector('#quote form');
   const quoteDialog = document.querySelector('#quote-dialog');
   const projectDialog = document.querySelector('#project-dialog');
   const exitDialog = document.querySelector('#exit-dialog');
   const originalFormParent = form?.parentElement;
   const descriptions = {
+    'leela-urja': 'Hospitality interiors for The Leela in Delhi.',
+    'leela-bistro': 'A hospitality design-and-build project in New Delhi.',
+    'punjabi-adda': 'Restaurant interiors designed and built in New Delhi.',
+    narnee: 'A retail interiors project in New Delhi.',
+    'myovatec-surgical-systems': 'A 3,500 sq ft healthcare fit-out in Greater Kailash, New Delhi.',
     magicbricks: 'A contemporary workplace with space for focused work, meetings and collaboration.',
     innovatiview: 'A commercial office fit-out delivered by Greystone in Noida.',
     invia: 'A Noida office fit-out with a dedicated reception and workplace interiors.',
@@ -54,7 +60,7 @@
     projectDialog.querySelector('.project-external').href = link.href;
     projectDialog.showModal();
   });
-  const exitKey = 'greystone_noida_exit_seen';
+  const exitKey = 'greystone_' + city + '_exit_seen';
   let exitSeen = false;
   let submitted = false;
   try { exitSeen = sessionStorage.getItem(exitKey) === '1'; } catch {}
@@ -122,7 +128,7 @@
         if (!result.ok || data.ok !== true) throw new Error(data.message || 'Please try again.');
         submitted = true;
         rememberExit();
-        location.assign('../thank-you/');
+        location.assign(city === 'delhi' ? '../thank-you/?city=delhi' : '../thank-you/');
       } catch {
         status.textContent = 'We couldn’t confirm your enquiry. Please try again or call +91 97177 10338.';
         button.disabled = false;
@@ -132,7 +138,7 @@
   }
   document.querySelectorAll('[data-contact]').forEach(link => {
     link.addEventListener('click', () => {
-      (window.dataLayer ||= []).push({ event: 'lp_contact_click', contact_method: link.dataset.contact, landing_city: 'noida' });
+      (window.dataLayer ||= []).push({ event: 'lp_contact_click', contact_method: link.dataset.contact, landing_city: city });
     });
   });
   addEventListener('pageshow', event => {

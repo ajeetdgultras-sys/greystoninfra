@@ -5,6 +5,10 @@ ini_set('display_errors', '0');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
+function landingCity(): string {
+    return ($_POST['landing_city'] ?? '') === 'delhi' ? 'delhi' : 'noida';
+}
+
 function respond(int $status, string $message): never {
     $success = $status === 200;
     if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
@@ -12,14 +16,14 @@ function respond(int $status, string $message): never {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => $success, 'message' => $message], JSON_THROW_ON_ERROR);
     } elseif ($success) {
-        header('Location: ../thank-you/', true, 303);
+        header('Location: ../thank-you/' . (landingCity() === 'delhi' ? '?city=delhi' : ''), true, 303);
     } else {
         http_response_code($status);
         header('Content-Type: text/html; charset=utf-8');
         echo '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">'
             . '<title>Enquiry status | Greystone Infra</title><main><h1>Enquiry status</h1><p>'
             . htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
-            . '</p><p><a href="../commercial-interiors-noida/#quote">Return to the enquiry form</a></p></main></html>';
+            . '</p><p><a href="../commercial-interiors-' . landingCity() . '/#quote">Return to the enquiry form</a></p></main></html>';
     }
     exit;
 }
@@ -31,7 +35,7 @@ function input(string $key, int $limit): string {
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
-    respond(405, 'Submit an enquiry from the Noida landing page.');
+    respond(405, 'Submit an enquiry from the landing page.');
 }
 if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 24000 || input('website', 200) !== '') {
     respond(400, 'We couldn’t accept this enquiry.');
@@ -85,11 +89,11 @@ $nonce = input('submission_id', 36);
 if (!preg_match('/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/D', $nonce)) {
     $nonce = bin2hex(random_bytes(16));
 }
-$id = hash_hmac('sha256', $nonce, session_id());
+$id = hash_hmac('sha256', landingCity() . ':' . $nonce, session_id());
 $record = $storage . '/' . $id . '.json';
 if (!is_file($record)) {
     $lead['id'] = $id;
-    $lead['city'] = 'noida';
+    $lead['city'] = landingCity();
     $lead['submitted_at'] = gmdate(DATE_ATOM);
     $lead['attribution'] = $attribution;
     $previous = umask(0077);
@@ -104,7 +108,7 @@ if (!is_file($record)) {
         if (is_file($temp)) unlink($temp);
         respond(503, 'We couldn’t save the enquiry. Please try again.');
     }
-    $_SESSION['greystone_lead'] = ['id' => $id, 'expires' => time() + 900];
+    $_SESSION['greystone_lead'] = ['id' => $id, 'city' => landingCity(), 'expires' => time() + 900];
 }
 session_write_close();
 respond(200, 'Your enquiry was received.');
