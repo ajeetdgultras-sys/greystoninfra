@@ -1,5 +1,66 @@
 (() => {
   const form = document.querySelector('#quote form');
+  const quoteDialog = document.querySelector('#quote-dialog');
+  const projectDialog = document.querySelector('#project-dialog');
+  const originalFormParent = form?.parentElement;
+  const descriptions = {
+    magicbricks: 'A contemporary workplace with space for focused work, meetings and collaboration.',
+    innovatiview: 'A commercial office fit-out delivered by Greystone in Noida.',
+    invia: 'A Noida office fit-out with a dedicated reception and workplace interiors.',
+    jaipuria: 'A design-and-build office fit-out for Jaipuria in Noida.',
+    ais: 'A Noida office fit-out with a branded reception.',
+    'kailash-hospital': 'Healthcare interiors delivered through Greystone’s design-and-build service.'
+  };
+  for (const dialog of [quoteDialog, projectDialog].filter(Boolean)) {
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+  }
+  quoteDialog?.addEventListener('close', () => {
+    if (!quoteDialog.open && form && originalFormParent) originalFormParent.append(form);
+  });
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.getAttribute('href') === '#quote' && form && quoteDialog?.showModal) {
+      event.preventDefault();
+      if (projectDialog?.open) projectDialog.close();
+      if (!quoteDialog.open) {
+        quoteDialog.querySelector('.dialog-form').append(form);
+        quoteDialog.showModal();
+      }
+      return;
+    }
+    if (!link.hasAttribute('data-project') || !projectDialog?.showModal) return;
+    const card = link.closest('article');
+    const photo = card?.querySelector('img');
+    const title = card?.querySelector('h3')?.textContent;
+    if (!photo || !title) return;
+    event.preventDefault();
+    const slug = link.pathname.split('/').filter(Boolean).at(-1);
+    const dialogPhoto = projectDialog.querySelector('.dialog-photo');
+    dialogPhoto.src = photo.currentSrc || photo.src;
+    dialogPhoto.alt = photo.alt || title;
+    projectDialog.querySelector('h2').textContent = title;
+    projectDialog.querySelector('.dialog-project-meta').textContent = card.querySelector('.card-copy p, .feature-facts')?.innerText || '';
+    projectDialog.querySelector('.dialog-project-description').textContent = descriptions[slug] || '';
+    projectDialog.querySelector('.project-external').href = link.href;
+    projectDialog.showModal();
+  });
+  const logoButton = document.querySelector('.logo-motion');
+  if (logoButton) {
+    logoButton.dataset.ready = '';
+    logoButton.addEventListener('click', () => {
+      const paused = document.querySelector('.logos').toggleAttribute('data-paused');
+      logoButton.setAttribute('aria-pressed', String(paused));
+      logoButton.textContent = paused ? 'Resume logos' : 'Pause logos';
+    });
+  }
   const trackingKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'gclid', 'gbraid', 'wbraid'];
   const query = new URLSearchParams(location.search);
   if (form) {
@@ -23,6 +84,11 @@
       button.textContent = 'Sending…';
       status.textContent = '';
       try {
+        if (form.hasAttribute('data-preview')) {
+          await new Promise(resolve => setTimeout(resolve, 250));
+          location.assign('./thank-you/');
+          return;
+        }
         const result = await fetch(form.action, {
           method: 'POST',
           body: new FormData(form),
