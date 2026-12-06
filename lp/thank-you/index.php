@@ -15,11 +15,24 @@ $requestedCity = $confirmed ? ($lead['city'] ?? '') : ($_GET['city'] ?? '');
 $city = in_array($requestedCity, ['delhi', 'gurugram', 'faridabad'], true) ? $requestedCity : 'noida';
 ?>
 <!doctype html>
-<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Enquiry status | Greystone Infra</title><link rel="stylesheet" href="../assets/site.css">
+<html lang="en-IN"><head><meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TZNQ2H7P');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Enquiry status | Greystone Infra</title><link rel="stylesheet" href="../assets/site.css">
 <?php if ($confirmed): ?>
 <script>window.dataLayer = window.dataLayer || []; window.dataLayer.push(<?= json_encode(['event'=>'lp_lead_success','lead_id'=>$lead['id'],'landing_city'=>$city], JSON_HEX_TAG | JSON_THROW_ON_ERROR) ?>);</script>
 <?php endif; ?>
 </head><body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TZNQ2H7P"
+height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <header class="top"><div class="wrap nav"><a href="../commercial-interiors-<?= $city ?>/"><img src="../assets/logo-dark.png" alt="Greystone Infra" width="195" height="48"></a></div></header>
 <main><section class="wash"><div class="wrap">
 <?php if ($confirmed): ?>
