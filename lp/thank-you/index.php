@@ -11,7 +11,8 @@ if (isset($_COOKIE[session_name()]) && session_start()) {
 }
 $confirmed = is_array($lead) && ($lead['expires'] ?? 0) >= time()
     && isset($lead['id']) && preg_match('/^[a-f0-9]{64}$/D', $lead['id']);
-$city = ($confirmed ? ($lead['city'] ?? '') : ($_GET['city'] ?? '')) === 'delhi' ? 'delhi' : 'noida';
+$requestedCity = $confirmed ? ($lead['city'] ?? '') : ($_GET['city'] ?? '');
+$city = in_array($requestedCity, ['delhi', 'gurugram'], true) ? $requestedCity : 'noida';
 ?>
 <!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Enquiry status | Greystone Infra</title><link rel="stylesheet" href="../assets/site.css">

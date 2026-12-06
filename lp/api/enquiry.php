@@ -6,7 +6,8 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
 function landingCity(): string {
-    return ($_POST['landing_city'] ?? '') === 'delhi' ? 'delhi' : 'noida';
+    $city = $_POST['landing_city'] ?? '';
+    return in_array($city, ['delhi', 'gurugram'], true) ? $city : 'noida';
 }
 
 function respond(int $status, string $message): never {
@@ -16,7 +17,7 @@ function respond(int $status, string $message): never {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => $success, 'message' => $message], JSON_THROW_ON_ERROR);
     } elseif ($success) {
-        header('Location: ../thank-you/' . (landingCity() === 'delhi' ? '?city=delhi' : ''), true, 303);
+        header('Location: ../thank-you/' . (landingCity() === 'noida' ? '' : '?city=' . landingCity()), true, 303);
     } else {
         http_response_code($status);
         header('Content-Type: text/html; charset=utf-8');
