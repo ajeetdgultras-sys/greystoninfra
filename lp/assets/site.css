@@ -50,3 +50,19 @@ dialog::backdrop{background:#0a1525b5}body:has(dialog[open]){overflow:hidden}
  .services .card-copy .button{align-self:stretch}
 }
 @media(max-width:680px) and (prefers-reduced-motion:reduce){.logo-group{grid-template-columns:repeat(3,minmax(0,1fr))}.logos img{width:100%}}
+
+/* Client reviews */
+.reviews{background:#fff}.reviews-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 22px;flex-wrap:wrap;margin-bottom:23px}
+.reviews-head a{font-size:.87rem}.review-grid{display:grid;grid-template-columns:1.23fr 1fr 1fr;gap:15px}
+.review{display:flex;flex-direction:column;min-width:0;background:#f4f7fa;border:1px solid var(--line);border-radius:13px;padding:clamp(19px,2.6vw,34px)}
+.review-feature{color:#fff;background:linear-gradient(145deg,#0f1924,#183852);border-color:transparent}
+.review-topic{color:#17457c;font-weight:800;font-size:.78rem;letter-spacing:.045em}
+.review-feature .review-topic,.review-feature .review-context{color:#cfe3f5}
+.review blockquote{font-size:clamp(1.1rem,1.7vw,1.5rem);font-weight:800;line-height:1.31;letter-spacing:-.018em;margin:16px 0 11px}
+.review-feature blockquote{font-size:clamp(1.22rem,2.2vw,1.88rem)}
+.review-context{color:var(--muted);font-size:.88rem;margin-bottom:18px}
+.review figcaption{display:flex;align-items:center;gap:9px;padding-top:13px;border-top:1px solid var(--line);margin-top:auto;font-size:.9rem}
+.review-feature figcaption{border-color:#53728b}
+.review-initials{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e4edf7;color:#17457c;font-size:.68rem;font-weight:800}
+@media(max-width:900px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-feature{grid-column:1/-1}}
+@media(max-width:600px){.review-grid{grid-template-columns:1fr}.reviews-head{margin-bottom:17px}.review-grid{gap:10px}.review blockquote{margin-top:11px}}
