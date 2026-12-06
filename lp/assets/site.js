@@ -1,5 +1,5 @@
 (() => {
-  const city = ['delhi', 'gurugram'].includes(document.body.dataset.city) ? document.body.dataset.city : 'noida';
+  const city = ['delhi', 'gurugram', 'faridabad'].includes(document.body.dataset.city) ? document.body.dataset.city : 'noida';
   const form = document.querySelector('#quote form');
   const quoteDialog = document.querySelector('#quote-dialog');
   const projectDialog = document.querySelector('#project-dialog');
@@ -11,6 +11,7 @@
     'punjabi-adda': 'Restaurant interiors designed and built in New Delhi.',
     narnee: 'A retail interiors project in New Delhi.',
     'myovatec-surgical-systems': 'A 3,500 sq ft healthcare fit-out in Greater Kailash, New Delhi.',
+    'rasoi-stories': 'A restaurant design-and-build project in Faridabad.',
     paras: 'A 10,000 sq ft office design-and-build project in Gurugram.',
     'work-junction-co-working': 'An 8,000 sq ft coworking office in Gurugram.',
     havells: 'A retail design-and-build project in Gurugram.',

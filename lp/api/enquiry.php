@@ -7,7 +7,7 @@ header('X-Content-Type-Options: nosniff');
 
 function landingCity(): string {
     $city = $_POST['landing_city'] ?? '';
-    return in_array($city, ['delhi', 'gurugram'], true) ? $city : 'noida';
+    return in_array($city, ['delhi', 'gurugram', 'faridabad'], true) ? $city : 'noida';
 }
 
 function respond(int $status, string $message): never {
