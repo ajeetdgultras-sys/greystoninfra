@@ -11,7 +11,7 @@ if (isset($_COOKIE[session_name()]) && session_start()) {
 }
 $confirmed = is_array($lead) && ($lead['expires'] ?? 0) >= time()
     && isset($lead['id']) && preg_match('/^[a-f0-9]{64}$/D', $lead['id']);
-$requestedCity = $confirmed ? ($lead['city'] ?? '') : ($_GET['city'] ?? '');
+$requestedCity = $confirmed ? ($lead['city'] ?? '') : '';
 $city = in_array($requestedCity, ['delhi', 'gurugram', 'faridabad', 'delhi-ncr'], true) ? $requestedCity : 'noida';
 $landingPath = $city === 'delhi-ncr' ? 'office-interior-design' : 'commercial-interiors-' . $city;
 ?>

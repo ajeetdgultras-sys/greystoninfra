@@ -1,6 +1,6 @@
 # Greystone Infra | Campaign landing pages
 
-The package contains responsive campaign pages at `/lp/commercial-interiors-noida/`, `/lp/commercial-interiors-delhi/`, `/lp/commercial-interiors-gurugram/`, `/lp/commercial-interiors-faridabad/` and `/lp/office-interior-design/`, a shared-style thank-you route at `/lp/thank-you/`, and a PHP enquiry handler. The pages are pre-rendered HTML with scoped files inside `lp/`. The current Astro project can serve the folder as static output, or its developer can move the page into a native Astro route with the same URL.
+The package contains responsive campaign pages at `/lp/commercial-interiors-noida/`, `/lp/commercial-interiors-delhi/`, `/lp/commercial-interiors-gurugram/`, `/lp/commercial-interiors-faridabad/` and `/lp/office-interior-design/`, one shared thank-you URL at `/lp/thank-you/` for every confirmed enquiry, without query parameters, and a PHP enquiry handler. The pages are pre-rendered HTML with scoped files inside `lp/`. The current Astro project can serve the folder as static output, or its developer can move the page into a native Astro route with the same URL.
 
 ## Stage and deploy
 

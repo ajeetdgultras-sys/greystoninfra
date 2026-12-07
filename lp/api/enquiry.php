@@ -17,7 +17,7 @@ function respond(int $status, string $message): never {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => $success, 'message' => $message], JSON_THROW_ON_ERROR);
     } elseif ($success) {
-        header('Location: ../thank-you/' . (landingCity() === 'noida' ? '' : '?city=' . landingCity()), true, 303);
+        header('Location: ../thank-you/', true, 303);
     } else {
         http_response_code($status);
         header('Content-Type: text/html; charset=utf-8');

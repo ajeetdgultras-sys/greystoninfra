@@ -134,7 +134,7 @@
         if (!result.ok || data.ok !== true) throw new Error(data.message || 'Please try again.');
         submitted = true;
         rememberExit();
-        location.assign(city === 'noida' ? '../thank-you/' : '../thank-you/?city=' + city);
+        location.assign('../thank-you/');
       } catch {
         status.textContent = 'We couldn’t confirm your enquiry. Please try again or call +91 97177 10338.';
         button.disabled = false;
