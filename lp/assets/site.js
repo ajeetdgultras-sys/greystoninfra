@@ -1,5 +1,5 @@
 (() => {
-  const city = ['delhi', 'gurugram', 'faridabad'].includes(document.body.dataset.city) ? document.body.dataset.city : 'noida';
+  const city = ['delhi', 'gurugram', 'faridabad', 'delhi-ncr'].includes(document.body.dataset.city) ? document.body.dataset.city : 'noida';
   const form = document.querySelector('#quote form');
   const quoteDialog = document.querySelector('#quote-dialog');
   const projectDialog = document.querySelector('#project-dialog');

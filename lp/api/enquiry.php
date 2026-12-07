@@ -7,7 +7,7 @@ header('X-Content-Type-Options: nosniff');
 
 function landingCity(): string {
     $city = $_POST['landing_city'] ?? '';
-    return in_array($city, ['delhi', 'gurugram', 'faridabad'], true) ? $city : 'noida';
+    return in_array($city, ['delhi', 'gurugram', 'faridabad', 'delhi-ncr'], true) ? $city : 'noida';
 }
 
 function respond(int $status, string $message): never {
@@ -24,7 +24,7 @@ function respond(int $status, string $message): never {
         echo '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">'
             . '<title>Enquiry status | Greystone Infra</title><main><h1>Enquiry status</h1><p>'
             . htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
-            . '</p><p><a href="../commercial-interiors-' . landingCity() . '/#quote">Return to the enquiry form</a></p></main></html>';
+            . '</p><p><a href="../' . (landingCity() === 'delhi-ncr' ? 'office-interior-design' : 'commercial-interiors-' . landingCity()) . '/#quote">Return to the enquiry form</a></p></main></html>';
     }
     exit;
 }
